@@ -1,0 +1,5 @@
+test_list = ['L82', 'L120', 'R67']
+
+for item in test_list:
+    print(type(item[0]))
+    print(type(int(item[1:])))
