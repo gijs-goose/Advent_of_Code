@@ -1,0 +1,38 @@
+import numpy as np
+from typing import Tuple
+import textwrap
+
+# INPUT = '14-26'
+
+# start, end = INPUT.split('-')
+
+# IDs = list(range(int(start), int(end) + 1))
+# print(IDs)
+
+# numbers = [3, 4, 5, 6, 7, 8, 9, 10, 11, 1000]
+
+# number = 24378
+
+# def even_number_of_digits(number: int) -> bool:
+#     log = np.log10(number)
+
+#     if log == int(log):
+#         digits = log + 1
+#     else: digits = np.ceil(log)
+#     return digits % 2 == 0
+
+# new_numbers = filter(lambda x: even_number_of_digits(x), numbers)
+
+number = 1112
+
+def is_invalid_ID(number: int) -> bool:
+    number_str = str(number)
+    for i in range(1, len(number_str) // 2 + 1):
+        if len(number_str) % i == 0:
+            splitted_number = textwrap.wrap(number_str, i)
+            if len(set(splitted_number)) == 1:
+                return True
+    return False
+
+print(is_invalid_ID(number))
+
